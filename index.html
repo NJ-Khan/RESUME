@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naveedullah Jabarkhail | IT Engineer</title>
+<meta name="description" content="Naveedullah Jabarkhail -  Network Engineer and IT Professional specializing in network infrastructure, security, systems administration and IT support.">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<style>
+/* ============ NEW COLOR PALETTE ============ */
+:root{
+  --default-font:"Roboto",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --heading-font:"Raleway",sans-serif;
+  --nav-font:"Poppins",sans-serif;
+  --mono-font:"JetBrains Mono",monospace;
+
+  --background-color:#061A1A;
+  --surface-color:#0A2424;
+  --surface-2:#103B3B;
+  --default-color:#CCFBF1;
+  --muted-color:#7fb9b2;
+  --heading-color:#CCFBF1;
+  --accent-color:#00E5C0;
+  --accent-2:#087F8C;
+  --contrast-color:#061A1A;
+
+  --nav-color:#CCFBF1;
+  --nav-hover-color:#00E5C0;
+  --nav-mobile-background-color:#0A2424;
+  --nav-dropdown-background-color:#0A2424;
+  --nav-dropdown-color:#CCFBF1;
+  --nav-dropdown-hover-color:#00E5C0;
+
+  --ease-3d:cubic-bezier(.2,.85,.25,1);
+  --fx-glow:0 26px 55px -22px rgba(0,229,192,.45);
+}
+.light-background{--background-color:#061A1A;--surface-color:#0A2424}
+.dark-background{--background-color:#061A1A;--default-color:#CCFBF1;--heading-color:#CCFBF1;--surface-color:#103B3B;--contrast-color:#061A1A}
+
+:root{scroll-behavior:smooth; scroll-padding-top:90px}
+body{color:var(--default-color);background-color:var(--background-color);font-family:var(--default-font)}
+a{color:var(--accent-color);text-decoration:none;transition:.3s}
+a:hover{color:#CCFBF1;text-decoration:none}
+h1,h2,h3,h4,h5,h6{color:var(--heading-color);font-family:var(--heading-font)}
+::selection{background:var(--accent-color);color:var(--contrast-color)}
+
+/* ============ HEADER ============ */
+.header{color:var(--default-color);background-color:rgba(6,26,26,.92);backdrop-filter:blur(10px);padding:15px 0;transition:all .5s;z-index:997;box-shadow:0 0 22px rgba(0,229,192,.08);border-bottom:1px solid rgba(0,229,192,.12)}
+.header .logo{line-height:1}
+.header .logo h1{font-size:26px;margin:0;font-weight:600;text-transform:uppercase;color:var(--heading-color);letter-spacing:1px}
+.header .logo h1 .sitename{background:linear-gradient(90deg,#CCFBF1,#00E5C0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.header .header-social-links{padding-right:15px}
+.header .header-social-links a{color:rgba(204,251,241,.55);padding-left:6px;display:inline-block;transition:.3s;font-size:16px}
+.header .header-social-links a:hover{color:var(--accent-color)}
+@media(max-width:1200px){.header .logo{order:1}.header .header-social-links{order:2}.header .navmenu{order:3}}
+@media(min-width:1200px){
+  .navmenu{padding:0}
+  .navmenu ul{margin:0;padding:0;display:flex;list-style:none;align-items:center}
+  .navmenu li{position:relative}
+  .navmenu>ul>li{white-space:nowrap;padding:15px 14px}
+  .navmenu>ul>li:last-child{padding-right:0}
+  .navmenu a,.navmenu a:focus{color:var(--nav-color);font-size:15px;padding:0 2px;font-family:var(--nav-font);font-weight:400;display:flex;align-items:center;justify-content:space-between;white-space:nowrap;transition:.3s;position:relative}
+  .navmenu>ul>li>a:before{content:"";position:absolute;height:2px;bottom:-6px;left:0;background-color:var(--nav-hover-color);visibility:hidden;width:0px;transition:all .3s ease-in-out 0s;box-shadow:0 0 10px var(--accent-color)}
+  .navmenu a:hover:before,.navmenu li:hover>a:before,.navmenu .active:before{visibility:visible;width:25px}
+  .navmenu li:hover>a,.navmenu .active,.navmenu .active:focus{color:var(--nav-hover-color)}
+}
+
+/* ============ FIXED MOBILE NAV ============ */
+@media(max-width:1199px){
+  .mobile-nav-toggle{
+    color:var(--accent-color);
+    font-size:28px;
+    line-height:0;
+    margin-right:10px;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:8px;
+    border-radius:6px;
+    background:rgba(6,26,26,.5);
+    border:1px solid rgba(0,229,192,.2);
+    position:relative;
+    z-index:10001;
+  }
+  .mobile-nav-toggle:hover{background:rgba(0,229,192,.1)}
+
+  /* Hide menu initially */
+  .navmenu ul{
+    display:none !important;
+    position:fixed;
+    top:75px;
+    left:16px;
+    right:16px;
+    max-height:calc(100vh - 100px);
+    padding:10px 0;
+    margin:0;
+    border-radius:10px;
+    background-color:#0A2424;
+    border:1px solid rgba(0,229,192,.3);
+    overflow-y:auto;
+    z-index:9998;
+    box-shadow:0 20px 50px rgba(0,0,0,.8), 0 0 30px rgba(0,229,192,.15);
+    list-style:none;
+  }
+
+  /* Force links to display correctly */
+  .navmenu ul li{
+    display:block !important;
+    width:100%;
+    padding:0;
+  }
+  .navmenu a, .navmenu a:focus{
+    display:flex !important;
+    color:#CCFBF1 !important;
+    padding:14px 20px;
+    font-family:var(--nav-font);
+    font-size:16px;
+    font-weight:500;
+    justify-content:space-between;
+    border-bottom:1px solid rgba(0,229,192,.1);
+    opacity:1 !important;
+    visibility:visible !important;
+  }
+  .navmenu ul li:last-child a{border-bottom:0}
+  .navmenu a:hover, .navmenu .active{
+    color:var(--accent-color) !important;
+    background:rgba(0,229,192,.08);
+  }
+
+  /* Show menu when active */
+  body.mobile-nav-active{overflow:hidden}
+  body.mobile-nav-active .navmenu ul{
+    display:block !important;
+  }
+  body.mobile-nav-active .mobile-nav-toggle{
+    color:#fff;
+    position:fixed;
+    top:15px;
+    right:15px;
+    margin-right:0;
+    z-index:10002;
+    background:rgba(0,229,192,.2);
+    border-color:var(--accent-color);
+  }
+
+  /* Dark blurred backdrop */
+  body.mobile-nav-active .navmenu::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:rgba(4,16,15,.85);
+    backdrop-filter:blur(4px);
+    z-index:9997;
+  }
+}
+
+/* ============ FOOTER ============ */
+.footer{color:var(--default-color);background-color:#041414;font-size:14px;padding:40px 0;border-top:1px solid rgba(0,229,192,.12)}
+.footer .copyright p{margin-bottom:0}
+.footer .social-links{margin-top:20px}
+.footer .social-links a{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid rgba(0,229,192,.3);font-size:16px;color:rgba(204,251,241,.55);margin:0 5px;transition:.3s}
+.footer .social-links a:hover{color:var(--contrast-color);background:var(--accent-color);border-color:var(--accent-color);box-shadow:0 0 18px rgba(0,229,192,.5)}
+.footer .credits{margin-top:10px;font-size:13px;text-align:center;color:var(--muted-color)}
+
+/* ============ PRELOADER ============ */
+#preloader{position:fixed;inset:0;z-index:9999;overflow:hidden;background-color:var(--background-color);transition:all .6s ease-out;width:100%;height:100vh}
+#preloader:before,#preloader:after{content:"";position:absolute;border:4px solid var(--accent-color);border-radius:50%;animation:animate-preloader 2s cubic-bezier(0,.2,.8,1) infinite}
+#preloader:after{animation-delay:-.5s}
+@keyframes animate-preloader{0%{width:10px;height:10px;top:calc(50% - 5px);left:calc(50% - 5px);opacity:1}100%{width:72px;height:72px;top:calc(50% - 36px);left:calc(50% - 36px);opacity:0}}
+
+/* ============ SCROLL TOP ============ */
+.scroll-top{position:fixed;visibility:hidden;opacity:0;right:15px;bottom:-15px;z-index:99999;background-color:var(--accent-color);width:44px;height:44px;border-radius:50px;transition:all .4s;box-shadow:0 0 22px rgba(0,229,192,.6)}
+.scroll-top i{font-size:24px;color:var(--contrast-color);line-height:0}
+.scroll-top:hover{background-color:#CCFBF1}
+.scroll-top.active{visibility:visible;opacity:1;bottom:15px}
+
+/* ============ MOTION LAYER ============ */
+.fx-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:10001;pointer-events:none;background:transparent}
+.fx-progress-bar{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,#00E5C0,#CCFBF1,#00E5C0);box-shadow:0 0 14px rgba(0,229,192,.9)}
+.hero-clean{position:relative;isolation:isolate}
+#fx-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.9}
+.hero-clean>.container{position:relative;z-index:2}
+
+.tilt-3d{position:relative;overflow:hidden;transform-style:preserve-3d;will-change:transform;transition:transform .55s var(--ease-3d),box-shadow .55s var(--ease-3d),border-color .4s ease}
+.tilt-3d.tilt-active{transition:transform .09s linear,box-shadow .4s ease,border-color .4s ease}
+.tilt-3d:hover{box-shadow:var(--fx-glow)}
+.tilt-3d::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .4s ease;background:radial-gradient(520px circle at var(--mx,50%) var(--my,50%),rgba(0,229,192,.18),rgba(0,229,192,.05) 38%,transparent 62%)}
+.tilt-3d:hover::after{opacity:1}
+
+.fx-stagger-item{opacity:0;transform:translate3d(0,28px,0) rotateX(-10deg) scale(.98);transform-origin:50% 100%;transition:opacity .75s var(--ease-3d),transform .75s var(--ease-3d);transition-delay:calc(var(--fx-i,0)*80ms)}
+.fx-stagger-on>.fx-stagger-item{opacity:1;transform:none}
+
+.clean-btn,.cta-clean a,.portfolio-note a,.contact-form button{will-change:transform;transition:transform .25s var(--ease-3d),background .3s ease,color .3s ease,border-color .3s ease}
+
+@media (prefers-reduced-motion:reduce){
+  .fx-stagger-item{opacity:1!important;transform:none!important;transition:none!important}
+  .tilt-3d,.tilt-3d.tilt-active{transform:none!important;transition:none!important}
+  .tilt-3d::after{display:none}
+  #fx-canvas,.fx-progress,#matrix-canvas{display:none}
+  .tech-card,.hex-wrap,.pulse-ring,.orbit-node{animation:none!important}
+}
+
+/* ============ HERO ============ */
+.home-modern{background:var(--background-color);overflow:hidden}
+.hero-clean{padding:92px 0 75px;position:relative}
+.hero-clean:before{content:"";position:absolute;width:520px;height:520px;border:1px solid rgba(0,229,192,.14);border-radius:50%;right:-180px;top:-180px;box-shadow:0 0 0 70px rgba(0,229,192,.04)}
+.hero-clean-copy{max-width:680px;position:relative;z-index:2}
+.eyebrow-pill{display:inline-flex;align-items:center;gap:8px;color:var(--accent-color);font-size:11px;font-weight:700;letter-spacing:1.8px;margin-bottom:20px;padding:6px 12px;border:1px solid rgba(0,229,192,.35);border-radius:99px;background:rgba(0,229,192,.05)}
+.eyebrow-pill i{font-size:7px;animation:pulseDot 1.6s ease-in-out infinite}
+@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-clean h1{font-size:clamp(42px,5vw,70px);line-height:1.03;margin:0 0 18px;font-weight:700;color:var(--heading-color)}
+.hero-clean h1 span{display:block;background:linear-gradient(90deg,#00E5C0,#CCFBF1);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-clean h2{font-size:20px;font-weight:500;margin:0 0 18px}
+.hero-clean h2 b{color:var(--accent-color);font-weight:400;margin:0 8px}
+.hero-clean p{font-size:16px;line-height:1.85;max-width:610px;color:rgba(204,251,241,.78);margin-bottom:30px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.clean-btn{display:inline-flex;align-items:center;gap:10px;padding:13px 19px;text-decoration:none;font-size:13px;font-weight:600;border-radius:6px}
+.clean-btn.primary{background:var(--accent-color);color:var(--contrast-color);box-shadow:0 0 24px rgba(0,229,192,.35)}
+.clean-btn.primary:hover{background:#CCFBF1}
+.clean-btn.secondary{border:1px solid rgba(0,229,192,.4);color:var(--default-color);background:transparent}
+.clean-btn:hover{transform:translateY(-3px)}
+.clean-btn.secondary:hover{border-color:var(--accent-color);color:var(--accent-color);box-shadow:0 0 18px rgba(0,229,192,.25)}
+
+/* ============ HACKER TERMINAL ============ */
+.hacker-terminal{position:relative;width:min(430px,92vw);margin:auto;border-radius:10px;overflow:hidden;border:1px solid rgba(0,229,192,.35);background:#04100f;box-shadow:0 0 40px rgba(0,229,192,.25),inset 0 0 60px rgba(0,229,192,.05);font-family:var(--mono-font)}
+#matrix-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.35;pointer-events:none}
+.term-bar{position:relative;z-index:2;display:flex;align-items:center;gap:8px;padding:10px 14px;background:#0A2424;border-bottom:1px solid rgba(0,229,192,.2);font-size:11px;color:rgba(204,251,241,.7);letter-spacing:.5px}
+.term-bar .dot{width:10px;height:10px;border-radius:50%}
+.dot.red{background:#ff5f56}
+.dot.yellow{background:#ffbd2e}
+.dot.green{background:#27c93f}
+.term-bar .term-title{margin-left:8px;font-size:10px;color:rgba(204,251,241,.55);text-transform:uppercase;letter-spacing:1.5px}
+.term-bar .term-status{margin-left:auto;font-size:10px;color:var(--accent-color);display:flex;align-items:center;gap:5px}
+.term-bar .term-status i{font-size:6px;animation:pulseDot 1.4s ease-in-out infinite}
+.terminal-body{position:relative;z-index:2;padding:16px 16px 20px;height:280px;overflow:hidden;background:linear-gradient(180deg,rgba(6,26,26,.55),rgba(6,26,26,.92));font-size:11.5px;line-height:1.7;color:#CCFBF1}
+#terminal-lines{display:block}
+.term-line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:termFade .25s ease}
+.term-line.prompt{color:#CCFBF1}
+.term-line.prompt::before{content:"› ";color:var(--accent-color);font-weight:700}
+.term-line.ok{color:#00E5C0}
+.term-line.warn{color:#fbbf24}
+@keyframes termFade{from{opacity:0;transform:translateX(-4px)}to{opacity:1;transform:none}}
+.term-cursor{display:inline-block;width:8px;height:14px;background:var(--accent-color);margin-left:2px;vertical-align:middle;animation:blink 1s step-end infinite;box-shadow:0 0 8px var(--accent-color)}
+@keyframes blink{50%{opacity:0}}
+.terminal-footer{position:relative;z-index:2;display:flex;gap:12px;padding:9px 14px;background:#0A2424;border-top:1px solid rgba(0,229,192,.2);font-size:9.5px;color:rgba(204,251,241,.55);letter-spacing:1px;text-transform:uppercase}
+.terminal-footer span{display:flex;align-items:center;gap:5px}
+.terminal-footer i{color:var(--accent-color);font-size:9px}
+
+/* ============ QUICK CARDS ============ */
+.home-quick{padding:25px 0 90px}
+.quick-card{height:100%;padding:26px;border:1px solid rgba(0,229,192,.18);border-radius:10px;display:flex;gap:18px;transition:.3s;background:linear-gradient(180deg,rgba(16,59,59,.4),rgba(6,26,26,.4))}
+.quick-card:hover{transform:translateY(-6px);border-color:rgba(0,229,192,.5);box-shadow:0 18px 38px rgba(0,0,0,.5),0 0 30px rgba(0,229,192,.15)}
+.quick-card>i{font-size:25px;color:var(--accent-color);filter:drop-shadow(0 0 6px rgba(0,229,192,.6))}
+.quick-card span{font-size:10px;color:var(--accent-color);font-weight:700;letter-spacing:1px}
+.quick-card h3{font-size:17px;margin:5px 0 7px;color:var(--heading-color)}
+.quick-card p{font-size:13px;line-height:1.65;margin:0;color:rgba(204,251,241,.65)}
+
+/* ============ CTA ============ */
+.home-cta-clean{padding:0 0 90px}
+.cta-clean{padding:34px 38px;display:flex;align-items:center;justify-content:space-between;gap:25px;background:linear-gradient(120deg,rgba(8,127,140,.25),rgba(0,229,192,.08));border:1px solid rgba(0,229,192,.3);border-radius:12px;position:relative;overflow:hidden}
+.cta-clean:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0,transparent 20px,rgba(0,229,192,.03) 20px,rgba(0,229,192,.03) 21px);pointer-events:none}
+.cta-clean span{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--accent-color)}
+.cta-clean h2{font-size:23px;margin:8px 0 0;max-width:680px}
+.cta-clean a{display:inline-flex;gap:10px;align-items:center;padding:12px 17px;background:var(--accent-color);color:var(--contrast-color);text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap;border-radius:6px;box-shadow:0 0 20px rgba(0,229,192,.4);position:relative;z-index:2}
+@media(max-width:767px){.hero-clean{padding:70px 0 45px}.hacker-terminal{margin-top:25px}.cta-clean{flex-direction:column;align-items:flex-start}.cta-clean h2{font-size:20px}}
+
+/* ============ ABOUT ============ */
+.about-modern{background:var(--background-color)}
+.about-clean{padding:85px 0 55px}
+.about-clean-head{max-width:780px;margin-bottom:55px}
+.about-clean-head>span,.about-role{font-size:11px;font-weight:700;letter-spacing:2px;color:var(--accent-color)}
+.about-clean-head h1{font-size:clamp(34px,4vw,52px);line-height:1.12;margin:12px 0 15px}
+.about-clean-head p{font-size:16px;line-height:1.8;color:rgba(204,251,241,.72);margin:0}
+
+/* ============ ABOUT ANIMATED VISUAL ============ */
+.tech-visual{aspect-ratio:1/1;max-width:420px;margin:auto;position:relative;display:grid;place-items:center;border-radius:16px;overflow:hidden;background:
+  radial-gradient(circle at center, rgba(0,229,192,.1), transparent 65%),
+  linear-gradient(180deg,rgba(16,59,59,.45),rgba(6,26,26,.9));
+  border:1px solid rgba(0,229,192,.35);box-shadow:0 0 60px rgba(0,229,192,.18),inset 0 0 80px rgba(0,229,192,.08)}
+.tech-visual:before{content:"";position:absolute;inset:0;background:
+  linear-gradient(rgba(0,229,192,.06) 1px,transparent 1px) 0 0/28px 28px,
+  linear-gradient(90deg,rgba(0,229,192,.06) 1px,transparent 1px) 0 0/28px 28px;
+  pointer-events:none;mask-image:radial-gradient(circle at center,#000 30%,transparent 72%)}
+.hex-wrap{position:absolute;inset:0;display:grid;place-items:center}
+.hex-wrap svg{width:78%;height:78%;filter:drop-shadow(0 0 14px rgba(0,229,192,.5))}
+.hex-wrap .hex-path{fill:none;stroke:url(#hexGrad);stroke-width:1.4;stroke-dasharray:6 5;animation:dashMove 6s linear infinite}
+@keyframes dashMove{to{stroke-dashoffset:-110}}
+.radar-ring{position:absolute;border:1px solid rgba(0,229,192,.35);border-radius:50%}
+.radar-ring.r1{inset:14%;animation:radarSpin 14s linear infinite}
+.radar-ring.r2{inset:26%;animation:radarSpin 10s linear infinite reverse;border-style:dashed}
+.radar-ring.r3{inset:38%;animation:radarSpin 8s linear infinite}
+@keyframes radarSpin{to{transform:rotate(360deg)}}
+.radar-sweep{position:absolute;inset:14%;border-radius:50%;background:conic-gradient(from 0deg, rgba(0,229,192,.35), transparent 30%);animation:sweep 3.5s linear infinite;mask:radial-gradient(circle,transparent 55%,#000 56%)}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.pulse-ring{position:absolute;border-radius:50%;border:2px solid rgba(0,229,192,.55);animation:pulseOut 2.6s ease-out infinite;pointer-events:none}
+.pulse-ring.p1{width:40%;height:40%}
+.pulse-ring.p2{width:40%;height:40%;animation-delay:1.3s}
+@keyframes pulseOut{0%{transform:scale(.6);opacity:.85}100%{transform:scale(1.6);opacity:0}}
+.core-chip{position:relative;z-index:5;width:40%;height:40%;min-width:130px;min-height:130px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%, #0A2424, #04100f);border:1px solid rgba(0,229,192,.6);box-shadow:0 0 50px rgba(0,229,192,.55),inset 0 0 25px rgba(0,229,192,.25)}
+.core-chip i{font-size:54px;color:var(--accent-color);filter:drop-shadow(0 0 12px rgba(0,229,192,.8));animation:corePulse 2.6s ease-in-out infinite}
+@keyframes corePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.core-chip .lock-overlay{position:absolute;bottom:16px;right:16px;font-size:24px;color:#CCFBF1;filter:drop-shadow(0 0 6px rgba(0,229,192,.8))}
+.tech-tag{position:absolute;z-index:4;padding:5px 10px;font-family:var(--mono-font);font-size:9.5px;letter-spacing:1px;color:var(--accent-color);background:rgba(6,26,26,.85);border:1px solid rgba(0,229,192,.45);border-radius:4px;box-shadow:0 0 14px rgba(0,229,192,.25);animation:tagFloat 4s ease-in-out infinite}
+.tech-tag.t1{top:16%;left:10%;animation-delay:0s}
+.tech-tag.t2{top:16%;right:10%;animation-delay:.6s}
+.tech-tag.t3{bottom:16%;left:10%;animation-delay:1.2s}
+.tech-tag.t4{bottom:16%;right:10%;animation-delay:1.8s}
+@keyframes tagFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.scan-line{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(0,229,192,.9),transparent);box-shadow:0 0 14px rgba(0,229,192,.8);top:0;animation:scanY 4s ease-in-out infinite;z-index:3}
+@keyframes scanY{0%,100%{top:8%}50%{top:92%}}
+.about-clean-copy{padding-left:15px}
+.about-clean-copy h2{font-size:30px;line-height:1.25;margin:10px 0 15px}
+.about-clean-copy>p{font-size:15px;line-height:1.85;color:rgba(204,251,241,.75);max-width:650px}
+.about-info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:30px 0}
+.about-info-grid>div{padding:17px;border:1px solid rgba(0,229,192,.18);border-radius:8px;display:grid;grid-template-columns:26px 1fr;column-gap:10px;background:rgba(16,59,59,.25);transition:.3s}
+.about-info-grid>div:hover{border-color:rgba(0,229,192,.55);box-shadow:0 0 18px rgba(0,229,192,.15)}
+.about-info-grid i{grid-row:span 2;color:var(--accent-color);font-size:19px}
+.about-info-grid strong{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--heading-color)}
+.about-info-grid span{font-size:12px;color:rgba(204,251,241,.72);margin-top:3px}
+.about-focus-clean{display:flex;gap:9px;flex-wrap:wrap}
+.about-focus-clean span{padding:9px 12px;border:1px solid rgba(0,229,192,.4);border-radius:6px;font-size:11px;background:rgba(0,229,192,.05);transition:.3s}
+.about-focus-clean span:hover{background:rgba(0,229,192,.15);box-shadow:0 0 14px rgba(0,229,192,.3)}
+.about-focus-clean i{color:var(--accent-color);margin-right:5px}
+
+/* ============ ABOUT VALUES ============ */
+.about-values{padding:20px 0 90px}
+.value-card{position:relative;padding:28px;border:1px solid rgba(0,229,192,.18);height:100%;transition:.3s;border-radius:10px;background:linear-gradient(180deg,rgba(16,59,59,.35),rgba(6,26,26,.5))}
+.value-card:hover{transform:translateY(-6px);border-color:rgba(0,229,192,.55);box-shadow:0 18px 35px rgba(0,0,0,.45),0 0 25px rgba(0,229,192,.15)}
+.value-card>span{position:absolute;right:20px;top:18px;color:var(--accent-color);font-size:10px;font-weight:700}
+.value-card i{font-size:26px;color:var(--accent-color);filter:drop-shadow(0 0 6px rgba(0,229,192,.5))}
+.value-card h3{font-size:18px;margin:14px 0 7px}
+.value-card p{font-size:13px;line-height:1.7;margin:0;color:rgba(204,251,241,.65)}
+
+@media(max-width:767px){.about-info-grid{grid-template-columns:1fr}.about-clean-copy{padding-left:0}}
+
+/* ============ RESUME ============ */
+.resume-clean{padding:80px 0 95px}
+.resume-head{margin-bottom:42px}
+.resume-head>span,.resume-section-title>span{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--accent-color)}
+.resume-head h1{font-size:clamp(36px,5vw,58px);margin:10px 0 6px}
+.resume-head p{margin:0;font-size:16px;color:rgba(204,251,241,.72)}
+
+/* ============ RESUME SUMMARY CARD (animated) ============ */
+.resume-summary-clean{
+  position:relative;
+  display:grid;
+  grid-template-columns:280px 1fr;
+  gap:50px;
+  padding:32px 34px;
+  margin:10px 0 30px;
+  border:1px solid rgba(0,229,192,.25);
+  border-radius:12px;
+  overflow:hidden;
+  background:linear-gradient(160deg,rgba(16,59,59,.55),rgba(6,26,26,.8));
+  transition:transform .45s var(--ease-3d),border-color .4s ease,box-shadow .45s ease,background .4s ease;
+}
+.resume-summary-clean::before{
+  content:"";
+  position:absolute;inset:0;
+  border-radius:12px;padding:1px;
+  background:linear-gradient(120deg,rgba(0,229,192,.85),transparent 40%,transparent 60%,rgba(0,229,192,.85));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:0;transition:opacity .45s ease;pointer-events:none;
+}
+.resume-summary-clean::after{
+  content:"";
+  position:absolute;top:0;left:-60%;
+  width:50%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(0,229,192,.18),transparent);
+  transform:skewX(-20deg);
+  transition:left .9s ease;
+  pointer-events:none;
+}
+.resume-summary-clean:hover{
+  transform:translateY(-4px);
+  border-color:rgba(0,229,192,.55);
+  box-shadow:0 18px 38px rgba(0,0,0,.5),0 0 30px rgba(0,229,192,.2);
+  background:linear-gradient(160deg,rgba(16,59,59,.7),rgba(6,26,26,.9));
+}
+.resume-summary-clean:hover::before{opacity:1}
+.resume-summary-clean:hover::after{left:130%}
+
+/* left label with accent bar */
+.resume-summary-clean > div:first-child{
+  position:relative;
+  padding-left:16px;
+  z-index:2;
+}
+.resume-summary-clean > div:first-child::before{
+  content:"";
+  position:absolute;left:0;top:4px;bottom:4px;
+  width:3px;border-radius:3px;
+  background:linear-gradient(180deg,#00E5C0,#087F8C);
+  box-shadow:0 0 12px rgba(0,229,192,.6);
+  transform:scaleY(.35);
+  transform-origin:top;
+  transition:transform .55s var(--ease-3d);
+}
+.resume-summary-clean:hover > div:first-child::before{transform:scaleY(1)}
+
+.resume-summary-clean span{
+  font-size:10px;font-weight:700;letter-spacing:1.7px;color:var(--accent-color);
+  animation:summaryBadgePulse 2.4s ease-in-out infinite;
+}
+@keyframes summaryBadgePulse{0%,100%{text-shadow:0 0 0 rgba(0,229,192,0)}50%{text-shadow:0 0 12px rgba(0,229,192,.9)}}
+.resume-summary-clean h2{
+  font-size:23px;margin:9px 0 0;
+  position:relative;z-index:2;
+  transition:color .3s ease;
+}
+.resume-summary-clean:hover h2{color:var(--accent-color)}
+.resume-summary-clean p{
+  font-size:14px;line-height:1.85;margin:0;max-width:780px;
+  color:rgba(204,251,241,.82);
+  position:relative;z-index:2;
+}
+.resume-summary-clean .summary-glow{
+  position:absolute;top:-40px;right:-40px;width:180px;height:180px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(0,229,192,.28),transparent 70%);
+  opacity:.35;transition:opacity .45s ease,transform .55s var(--ease-3d);
+  pointer-events:none;
+}
+.resume-summary-clean:hover .summary-glow{opacity:.75;transform:scale(1.25)}
+
+@media(max-width:991px){.resume-summary-clean{grid-template-columns:1fr;gap:15px;padding:24px 22px}}
+
+/* ============ RESUME EXPERIENCE CARDS (animated) ============ */
+.exp-card{
+  position:relative;
+  display:grid;
+  grid-template-columns:285px 1fr;
+  gap:35px;
+  padding:28px 30px;
+  margin:10px 0;
+  border:1px solid rgba(0,229,192,.18);
+  border-radius:12px;
+  overflow:hidden;
+  background:linear-gradient(160deg,rgba(16,59,59,.35),rgba(6,26,26,.55));
+  transition:transform .45s var(--ease-3d),border-color .4s ease,box-shadow .45s ease,background .4s ease;
+}
+.exp-card::before{
+  content:"";
+  position:absolute;inset:0;
+  border-radius:12px;padding:1px;
+  background:linear-gradient(120deg,rgba(0,229,192,.85),transparent 40%,transparent 60%,rgba(0,229,192,.85));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:0;transition:opacity .45s ease;pointer-events:none;
+}
+.exp-card::after{
+  content:"";
+  position:absolute;top:0;left:-60%;
+  width:50%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(0,229,192,.16),transparent);
+  transform:skewX(-20deg);
+  transition:left .9s ease;
+  pointer-events:none;
+}
+.exp-card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(0,229,192,.55);
+  box-shadow:0 18px 38px rgba(0,0,0,.5),0 0 30px rgba(0,229,192,.18);
+  background:linear-gradient(160deg,rgba(16,59,59,.55),rgba(6,26,26,.7));
+}
+.exp-card:hover::before{opacity:1}
+.exp-card:hover::after{left:130%}
+
+.exp-meta{
+  position:relative;
+  padding-left:16px;
+  z-index:2;
+}
+.exp-meta::before{
+  content:"";
+  position:absolute;left:0;top:4px;bottom:4px;
+  width:3px;border-radius:3px;
+  background:linear-gradient(180deg,#00E5C0,#087F8C);
+  box-shadow:0 0 12px rgba(0,229,192,.6);
+  transform:scaleY(.35);
+  transform-origin:top;
+  transition:transform .55s var(--ease-3d);
+}
+.exp-card:hover .exp-meta::before{transform:scaleY(1)}
+
+.exp-meta strong{display:block;font-size:19px;color:var(--heading-color);transition:color .3s ease}
+.exp-card:hover .exp-meta strong{color:var(--accent-color)}
+.exp-meta span{display:block;color:var(--accent-color);font-size:13px;font-weight:600;margin-top:5px}
+.exp-meta small{display:block;margin-top:7px;font-size:11px;color:rgba(204,251,241,.55);line-height:1.5}
+
+.exp-card ul{margin:0;padding-left:18px;position:relative;z-index:2}
+.exp-card li{
+  font-size:13px;line-height:1.65;margin-bottom:7px;
+  color:rgba(204,251,241,.82);
+  transition:transform .3s ease,color .3s ease;
+}
+.exp-card li::marker{color:var(--accent-color);transition:color .3s ease}
+.exp-card li:hover{transform:translateX(4px);color:#fff}
+.exp-card li:hover::marker{color:#CCFBF1}
+
+.exp-card .exp-glow{
+  position:absolute;top:-40px;right:-40px;width:160px;height:160px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(0,229,192,.28),transparent 70%);
+  opacity:.35;transition:opacity .45s ease,transform .55s var(--ease-3d);
+  pointer-events:none;
+}
+.exp-card:hover .exp-glow{opacity:.75;transform:scale(1.25)}
+
+.resume-lower{padding-top:5px}
+
+/* ============ RESUME ANIMATED PANELS ============ */
+.resume-panel{height:100%;padding:27px;border:1px solid rgba(0,229,192,.25);border-radius:10px;transition:.3s;position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(16,59,59,.5),rgba(6,26,26,.8))}
+.resume-panel::before{content:"";position:absolute;inset:0;border-radius:10px;padding:1px;background:linear-gradient(120deg,rgba(0,229,192,.7),transparent 40%,transparent 60%,rgba(0,229,192,.7));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .45s ease;pointer-events:none}
+.resume-panel::after{content:"";position:absolute;top:0;left:-60%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(0,229,192,.18),transparent);transform:skewX(-20deg);transition:left .8s ease;pointer-events:none}
+.resume-panel:hover{transform:translateY(-6px);box-shadow:0 18px 38px rgba(0,0,0,.5),0 0 30px rgba(0,229,192,.2)}
+.resume-panel:hover::before{opacity:1}
+.resume-panel:hover::after{left:130%}
+.resume-panel .resume-section-title span{animation:badgePulse 2.4s ease-in-out infinite}
+.resume-panel .resume-section-title h2{transition:color .3s ease}
+.resume-panel:hover .resume-section-title h2{color:var(--accent-color)}
+@keyframes badgePulse{0%,100%{text-shadow:0 0 0 rgba(0,229,192,0)}50%{text-shadow:0 0 12px rgba(0,229,192,.9)}}
+.resume-panel h3{font-size:18px;margin:8px 0;position:relative;z-index:2}
+.resume-panel p{font-size:13px;color:rgba(204,251,241,.7);margin:0;line-height:1.7;position:relative;z-index:2}
+.simple-list{margin:0;padding-left:17px;position:relative;z-index:2}
+.simple-list li{font-size:12px;line-height:1.7;margin-bottom:6px;color:rgba(204,251,241,.85);position:relative;transition:.3s;padding-left:4px}
+.simple-list li::marker{color:var(--accent-color)}
+.simple-list li:hover{color:#fff;transform:translateX(3px)}
+.language-row{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:2}
+.language-row span{padding:9px 13px;border:1px solid rgba(0,229,192,.3);border-radius:6px;font-size:12px;background:rgba(0,229,192,.06);transition:.3s;cursor:default}
+.language-row span:hover{border-color:var(--accent-color);background:rgba(0,229,192,.16);transform:translateY(-3px);box-shadow:0 0 16px rgba(0,229,192,.35)}
+.language-row b{color:var(--accent-color);font-weight:600;margin-left:4px}
+@media(max-width:991px){.resume-summary-clean{grid-template-columns:1fr;gap:15px}.exp-card{grid-template-columns:1fr;gap:12px}}
+@media(max-width:575px){.resume-clean{padding-top:60px}.exp-card{padding:22px 18px}}
+
+/* ============ SERVICES ============ */
+.services-clean{padding:82px 0 95px}
+.services-head{max-width:820px;margin-bottom:48px}
+.services-head>span,.service-head>span{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--accent-color)}
+.services-head h1{font-size:clamp(34px,4.5vw,56px);line-height:1.12;margin:11px 0 15px}
+.services-head p{font-size:15px;line-height:1.85;color:rgba(204,251,241,.72);max-width:720px}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(0,229,192,.18);border-left:1px solid rgba(0,229,192,.18);margin-bottom:85px;border-radius:10px;overflow:hidden}
+.process-card{position:relative;padding:28px;border-right:1px solid rgba(0,229,192,.18);border-bottom:1px solid rgba(0,229,192,.18);transition:.3s;overflow:hidden;background:rgba(16,59,59,.25)}
+.process-card:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;right:-65px;bottom:-65px;background:rgba(0,229,192,.12);transition:.35s}
+.process-card:hover{background:rgba(0,229,192,.08);transform:translateY(-5px);box-shadow:0 15px 35px rgba(0,0,0,.4)}
+.process-card:hover:after{transform:scale(2.2)}
+.process-card>b{position:absolute;top:17px;right:20px;font-size:10px;color:var(--accent-color)}
+.process-card i{font-size:25px;color:var(--accent-color);filter:drop-shadow(0 0 6px rgba(0,229,192,.5))}
+.process-card h3{font-size:18px;margin:16px 0 7px;position:relative;z-index:2}
+.process-card p{font-size:12px;line-height:1.7;margin:0;color:rgba(204,251,241,.65);position:relative;z-index:2}
+.service-head{margin-bottom:27px}
+.service-head h2{font-size:30px;margin:8px 0 0}
+.service-modern-card{position:relative;height:100%;padding:30px;border:1px solid rgba(0,229,192,.18);transition:.35s;overflow:hidden;border-radius:10px;background:linear-gradient(180deg,rgba(16,59,59,.35),rgba(6,26,26,.5))}
+.service-modern-card:before{content:"";position:absolute;left:0;top:0;width:0;height:3px;background:linear-gradient(90deg,#00E5C0,#CCFBF1);transition:.35s;box-shadow:0 0 12px rgba(0,229,192,.7)}
+.service-modern-card:hover{transform:translateY(-8px);border-color:rgba(0,229,192,.55);box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 30px rgba(0,229,192,.15)}
+.service-modern-card:hover:before{width:100%}
+.service-modern-card>i{font-size:27px;color:var(--accent-color);filter:drop-shadow(0 0 8px rgba(0,229,192,.6))}
+.service-modern-card>span{position:absolute;right:22px;top:20px;font-size:10px;color:rgba(204,251,241,.5)}
+.service-modern-card h3{font-size:19px;margin:16px 0 8px}
+.service-modern-card p{font-size:13px;line-height:1.75;color:rgba(204,251,241,.7);min-height:70px}
+.service-modern-card a{display:inline-flex;gap:7px;align-items:center;color:var(--accent-color);font-size:11px;font-weight:700;text-decoration:none;margin-top:6px}
+.service-modern-card a:hover{gap:10px}
+@media(max-width:991px){.process-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:575px){.process-grid{grid-template-columns:1fr}.services-clean{padding-top:60px}}
+
+/* ============ PORTFOLIO ============ */
+.portfolio-clean{padding:82px 0 95px}
+.portfolio-head{max-width:800px;margin-bottom:48px}
+.portfolio-head>span{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--accent-color)}
+.portfolio-head h1{font-size:clamp(35px,4.5vw,56px);margin:10px 0 13px}
+.portfolio-head p{font-size:15px;line-height:1.8;color:rgba(204,251,241,.72)}
+.portfolio-feature{height:100%;display:flex;gap:20px;padding:30px;border:1px solid rgba(0,229,192,.18);position:relative;transition:.35s;overflow:hidden;border-radius:10px;background:linear-gradient(180deg,rgba(16,59,59,.35),rgba(6,26,26,.5))}
+.portfolio-feature:before{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:linear-gradient(90deg,#00E5C0,#CCFBF1);transform:scaleX(0);transform-origin:left;transition:.35s;box-shadow:0 0 10px rgba(0,229,192,.7)}
+.portfolio-feature:hover{transform:translateY(-7px);border-color:rgba(0,229,192,.55);box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 25px rgba(0,229,192,.15)}
+.portfolio-feature:hover:before{transform:scaleX(1)}
+.feature-icon{width:54px;height:54px;min-width:54px;display:grid;place-items:center;background:rgba(0,229,192,.1);color:var(--accent-color);font-size:24px;border-radius:8px;border:1px solid rgba(0,229,192,.35);filter:drop-shadow(0 0 6px rgba(0,229,192,.4))}
+.portfolio-feature span{font-size:9px;font-weight:700;letter-spacing:1.7px;color:var(--accent-color)}
+.portfolio-feature h2{font-size:21px;margin:7px 0 9px}
+.portfolio-feature p{font-size:13px;line-height:1.75;color:rgba(204,251,241,.7);margin:0 0 16px}
+.mini-tags{display:flex;gap:7px;flex-wrap:wrap}
+.mini-tags b{font-size:9px;padding:6px 8px;border:1px solid rgba(0,229,192,.3);border-radius:4px;font-weight:600;background:rgba(0,229,192,.05);color:var(--accent-color)}
+.portfolio-note{margin-top:40px;padding:23px 26px;border:1px solid rgba(0,229,192,.4);background:linear-gradient(120deg,rgba(8,127,140,.25),rgba(0,229,192,.08));display:flex;align-items:center;gap:15px;border-radius:10px}
+.portfolio-note>i{font-size:27px;color:var(--accent-color);filter:drop-shadow(0 0 8px rgba(0,229,192,.6))}
+.portfolio-note strong{font-size:14px}
+.portfolio-note p{font-size:12px;margin:3px 0 0;color:rgba(204,251,241,.7)}
+.portfolio-note a{margin-left:auto;background:var(--accent-color);color:var(--contrast-color);padding:11px 15px;text-decoration:none;font-size:11px;font-weight:700;white-space:nowrap;border-radius:6px;box-shadow:0 0 18px rgba(0,229,192,.4)}
+@media(max-width:575px){.portfolio-feature{padding:24px}.portfolio-note{flex-wrap:wrap}.portfolio-note a{margin-left:0}}
+
+/* ============ CONTACT ============ */
+.contact-clean{padding:82px 0 95px}
+.contact-head{max-width:800px;margin-bottom:45px}
+.contact-head>span,.form-top>span{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--accent-color)}
+.contact-head h1{font-size:clamp(35px,4.5vw,56px);line-height:1.12;margin:10px 0 14px}
+.contact-head p{font-size:15px;line-height:1.8;color:rgba(204,251,241,.72)}
+.contact-panel,.contact-form-card{height:100%;border:1px solid rgba(0,229,192,.25);padding:32px;border-radius:10px;background:linear-gradient(160deg,rgba(16,59,59,.4),rgba(6,26,26,.7))}
+.contact-panel{background:linear-gradient(160deg,rgba(8,127,140,.2),rgba(6,26,26,.8))}
+.contact-panel-top{padding-bottom:22px;border-bottom:1px solid rgba(0,229,192,.18);margin-bottom:5px}
+.contact-panel-top>i{font-size:31px;color:var(--accent-color);filter:drop-shadow(0 0 8px rgba(0,229,192,.6))}
+.contact-panel-top h2{font-size:21px;margin:13px 0 7px}
+.contact-panel-top p{font-size:12px;line-height:1.7;margin:0;color:rgba(204,251,241,.68)}
+.contact-line{display:flex;align-items:flex-start;gap:14px;padding:20px 0;border-bottom:1px solid rgba(0,229,192,.12);text-decoration:none;color:var(--default-color);transition:.3s}
+.contact-line:last-child{border-bottom:0}
+.contact-line>i{font-size:20px;color:var(--accent-color);width:25px}
+.contact-line span{font-size:12px;line-height:1.5}
+.contact-line small{display:block;text-transform:uppercase;letter-spacing:1px;font-size:9px;font-weight:700;color:rgba(204,251,241,.55);margin-bottom:3px}
+.contact-line:hover{color:var(--accent-color);transform:translateX(4px)}
+.form-top{margin-bottom:25px}
+.form-top h2{font-size:22px;margin:9px 0 0}
+.contact-form label{display:block;font-size:10px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;margin-bottom:7px;color:rgba(204,251,241,.75)}
+.contact-form input,.contact-form textarea{width:100%;border:1px solid rgba(0,229,192,.2);background:rgba(6,26,26,.5);padding:12px 13px;font:inherit;font-size:13px;outline:none;transition:.25s;color:var(--default-color);border-radius:6px}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:rgba(204,251,241,.3)}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--accent-color);box-shadow:0 0 0 3px rgba(0,229,192,.15)}
+.contact-form button{border:0;background:var(--accent-color);color:var(--contrast-color);padding:13px 18px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:9px;transition:.3s;border-radius:6px;box-shadow:0 0 20px rgba(0,229,192,.35)}
+.contact-form button:hover{transform:translateY(-3px);background:#CCFBF1}
+.contact-status{font-size:12px;margin-top:10px;color:var(--accent-color)}
+@media(max-width:575px){.contact-panel,.contact-form-card{padding:24px}}
+
+/* ============ GLOBAL LAYOUT ============ */
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+.combined-page{scroll-margin-top:90px}
+.combined-page+.combined-page{border-top:0!important}
+.navmenu a[href^="#"]{cursor:pointer}
+@media(max-width:1199px){body.mobile-nav-active .navmenu{display:block}}
+
+section.combined-page{padding:0!important;margin:0!important;border:0!important;scroll-margin-top:90px!important;min-height:0!important;overflow:visible!important}
+section.combined-page+section.combined-page{border-top:0!important}
+section.combined-page>main.main{padding:0!important;margin:0!important;min-height:0!important}
+section.combined-page>main.main>section{margin-top:0!important;margin-bottom:0!important}
+section.combined-page .about-clean,section.combined-page .resume-clean,section.combined-page .services-clean,section.combined-page .portfolio-clean,section.combined-page .contact-clean{padding-top:34px!important;padding-bottom:42px!important}
+section#home .hero-clean,section#home .hero{min-height:auto!important}
+html,body{overflow-x:hidden}
+img{max-width:100%;height:auto}
+.main{min-height:calc(100vh - 160px)}
+@media(max-width:1199px){.header .header-social-links{display:none}}
+.home-modern,.about-modern,.services-modern,.resume-modern,.portfolio-modern,.contact-modern{overflow-x:clip}
+</style>
+</head>
+<body class="index-page">
+
+<!-- progress bar -->
+<div class="fx-progress" aria-hidden="true"><span class="fx-progress-bar"></span></div>
+
+<header class="header d-flex align-items-center light-background sticky-top" id="header">
+  <div class="container-fluid position-relative d-flex align-items-center justify-content-between">
+    <a class="logo d-flex align-items-center me-auto me-xl-0" href="#home"><h1 class="sitename">Naveedullah Jabarkhail</h1></a>
+    <nav class="navmenu" id="navmenu">
+      <ul>
+        <li><a class="active" href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+    </nav>
+    <div class="header-social-links">
+      <a href="https://x.com/naveedullahjab1?s=11"><i class="bi bi-twitter-x"></i></a>
+      <a href="https://www.facebook.com/nj.khan.869132"><i class="bi bi-facebook"></i></a>
+      <a href="https://www.facebook.com/nj.khan.869132"><i class="bi bi-instagram"></i></a>
+      <a href="https://www.linkedin.com/login/"><i class="bi bi-linkedin"></i></a>
+    </div>
+  </div>
+</header>
+
+<div id="site-content">
+
+  <!-- HOME -->
+  <section id="home" class="combined-page index-page"><main class="main">
+    <section class="hero-clean">
+      <canvas id="fx-canvas" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7" data-aos="fade-right">
+            <div class="hero-clean-copy">
+              <span class="eyebrow-pill"><i class="bi bi-circle-fill"></i>IT PROFESSIONAL</span>
+              <h1>Naveedullah <span>Jabarkhail</span></h1>
+              <h2>IT Engineer <b>•</b> Infrastructure &amp; Security</h2>
+              <p>Building, securing and supporting reliable IT infrastructure with a practical focus on networking, security and systems operations.</p>
+              <div class="hero-actions">
+                <a class="clean-btn primary" href="#resume">View Resume <i class="bi bi-arrow-up-right"></i></a>
+                <a class="clean-btn secondary" href="#contact">Contact Me <i class="bi bi-chat-dots"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5" data-aos="fade-left">
+            <div class="hacker-terminal" aria-label="Hacker terminal visual">
+              <canvas id="matrix-canvas" aria-hidden="true"></canvas>
+              <div class="term-bar">
+                <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                <span class="term-title">root@nj-sec ~ bash</span>
+                <span class="term-status"><i class="bi bi-circle-fill"></i> ENCRYPTED</span>
+              </div>
+              <div class="terminal-body">
+                <div id="terminal-lines"></div>
+                <span class="term-cursor"></span>
+              </div>
+              <div class="terminal-footer">
+                <span><i class="bi bi-shield-lock-fill"></i> FIREWALL ON</span>
+                <span><i class="bi bi-router-fill"></i> ROUTING OK</span>
+                <span><i class="bi bi-lock-fill"></i> VPN ACTIVE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-quick section">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-4"><div class="quick-card"><i class="bi bi-diagram-3"></i><div><span>01</span><h3>Network Infrastructure</h3><p>LAN/WAN, switching, connectivity and branch support.</p></div></div></div>
+          <div class="col-md-4"><div class="quick-card"><i class="bi bi-shield-check"></i><div><span>02</span><h3>Network Security</h3><p>Firewall, VPN, access controls and security operations.</p></div></div></div>
+          <div class="col-md-4"><div class="quick-card"><i class="bi bi-headset"></i><div><span>03</span><h3>IT Operations</h3><p>Technical support, systems and infrastructure troubleshooting.</p></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-cta-clean">
+      <div class="container"><div class="cta-clean"><div><span>LET'S WORK TOGETHER</span><h2>Reliable technology starts with a clear technical approach.</h2></div><a href="#services">Explore Services <i class="bi bi-arrow-right"></i></a></div></div>
+    </section>
+  </main></section>
+
+  <!-- ABOUT -->
+  <section id="about" class="combined-page about-page"><main class="main">
+    <section class="about-clean section"><div class="container">
+      <div class="about-clean-head" data-aos="fade-up"><span>ABOUT ME</span><h1>Network Officer focused on reliable infrastructure and security.</h1><p>IT and networking professional with hands-on experience across banking, government and development environments.</p></div>
+      <div class="row align-items-center g-5 about-clean-grid">
+        <div class="col-lg-5" data-aos="fade-right">
+          <div class="tech-visual" aria-label="Animated IT security visual">
+            <svg viewBox="0 0 200 200" class="hex-wrap" aria-hidden="true">
+              <defs>
+                <linearGradient id="hexGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#00E5C0"/>
+                  <stop offset="100%" stop-color="#CCFBF1"/>
+                </linearGradient>
+              </defs>
+              <polygon class="hex-path" points="100,18 162,54 162,126 100,162 38,126 38,54"/>
+              <polygon class="hex-path" points="100,42 142,66 142,114 100,138 58,114 58,66" style="opacity:.55"/>
+            </svg>
+            <div class="radar-ring r1"></div>
+            <div class="radar-ring r2"></div>
+            <div class="radar-ring r3"></div>
+            <div class="radar-sweep"></div>
+            <div class="pulse-ring p1"></div>
+            <div class="pulse-ring p2"></div>
+            <div class="core-chip">
+              <i class="bi bi-shield-lock-fill"></i>
+              <i class="bi bi-person-fill lock-overlay"></i>
+            </div>
+            <span class="tech-tag t1">&lt;/&gt; NET</span>
+            <span class="tech-tag t2">SEC+</span>
+            <span class="tech-tag t3">CISCO</span>
+            <span class="tech-tag t4">VPN</span>
+            <div class="scan-line"></div>
+          </div>
+        </div>
+        <div class="col-lg-7" data-aos="fade-left"><div class="about-clean-copy"><div class="about-role">IT Engineer <span>•</span> INFRASTRUCTURE &amp; SECURITY</div><h2>Practical, security-minded technical support.</h2><p>I work with network infrastructure, security controls, systems administration and day-to-day IT operations. My approach is organized, documented and focused on keeping users and services connected.</p><div class="about-info-grid"><div><i class="bi bi-geo-alt"></i><strong>Location</strong><span>Kabul, Afghanistan</span></div><div><i class="bi bi-mortarboard"></i><strong>Education</strong><span>BSc in Information Technology</span></div><div><i class="bi bi-briefcase"></i><strong>Current Role</strong><span>Network Officer</span></div><div><i class="bi bi-envelope"></i><strong>Email</strong><span>naveedjabarkhail50@gmail.com</span></div></div><div class="about-focus-clean"><span><i class="bi bi-diagram-3"></i> Networking</span><span><i class="bi bi-shield-check"></i> Security</span><span><i class="bi bi-server"></i> Systems</span><span><i class="bi bi-tools"></i> IT Support</span></div></div></div>
+      </div>
+    </div></section>
+    <section class="about-values section"><div class="container"><div class="row g-4"><div class="col-md-4"><div class="value-card"><span>01</span><i class="bi bi-check2-circle"></i><h3>Reliable</h3><p>Keep infrastructure stable, available and easy to support.</p></div></div><div class="col-md-4"><div class="value-card"><span>02</span><i class="bi bi-shield-check"></i><h3>Secure</h3><p>Apply practical controls to protect access, connectivity and services.</p></div></div><div class="col-md-4"><div class="value-card"><span>03</span><i class="bi bi-journal-text"></i><h3>Documented</h3><p>Record changes, incidents and configurations for consistent operations.</p></div></div></div></div></section>
+  </main></section>
+
+  <!-- RESUME -->
+  <section id="resume" class="combined-page resume-page"><main class="main">
+    <section class="resume-clean section"><div class="container">
+      <div class="resume-head" data-aos="fade-up"><span>PROFESSIONAL PROFILE</span><h1>Naveedullah Jabarkhail</h1><p>IT Engineer | Network Infrastructure &amp; Security</p></div>
+<div class="resume-summary-clean" data-aos="fade-up">
+  <span class="summary-glow" aria-hidden="true"></span>
+  <div><span>SUMMARY</span><h2>Network &amp; IT Professional</h2></div>
+  <p>IT professional with over four years of experience managing and supporting enterprise IT environments, specializing in network infrastructure, systems administration, cybersecurity, and IT service delivery across diverse organizational settings..</p>
+</div>
+      <div class="resume-section-block" data-aos="fade-up"><div class="resume-section-title"><span>01</span><h2>PROFESSIONAL EXPERIENCE</h2></div>
+        <div class="exp-card">
+          <span class="exp-glow" aria-hidden="true"></span>
+          <div class="exp-meta"> – Present –<strong>Network Officer</strong><span>Ghazanfar Bank</span><small>Kabul, Afghanistan · Apr 2025 </small></div>
+          <ul><li>Operate, monitor and troubleshoot LAN/WAN infrastructure, network services and branch connectivity.</li><li>Configure and support Cisco switches, VLANs, IP addressing, ports and network availability.</li><li>Maintain Sophos XG firewall policies, NAT, access controls, IPSec/SSL VPN and security controls.</li><li>Support IP telephony, remote/on-site branch incidents, cabling, racks and physical network installations.</li><li>Maintain configuration backups, inventories, incident/change records and technical documentation.</li><li>Coordinate with IT teams, ISPs and vendors; support upgrades, assessments, procurement and junior staff guidance.</li></ul>
+        </div>
+        <div class="exp-card">
+          <span class="exp-glow" aria-hidden="true"></span>
+          <div class="exp-meta"><strong>IT Help-Desk Support</strong><span>DABS — De Afghanistan Breshna Sherkat</span><small>Kabul, Afghanistan · Jun 2022 – Jun 2023</small></div>
+          <ul><li>Provided on-site, telephone and remote technical support for users and office IT environments.</li><li>Diagnosed hardware, software, operating-system and network connectivity problems.</li><li>Configured computers, peripherals, network devices, official email and endpoint security software.</li><li>Supported updates, application installation, backups, restoration and routine system maintenance.</li><li>Installed and supported printers, scanners and network-connected devices while maintaining IT equipment.</li><li>Recorded incidents, followed up resolutions, trained users and escalated specialized issues when required.</li></ul>
+        </div>
+        <div class="exp-card">
+          <span class="exp-glow" aria-hidden="true"></span>
+          <div class="exp-meta"><strong>Network Technician</strong><span>MAIL — Ministry of Agriculture, Irrigation &amp; Livestock</span><small>Kabul, Afghanistan · Aug 2020 – Aug 2021</small></div>
+          <ul><li>Supported organizational network connectivity, IT infrastructure and routine network availability checks.</li><li>Installed and maintained Cat6 cabling, network connections, access points and related infrastructure.</li><li>Reviewed switch ports and settings and troubleshot cables, switches, APs and endpoint connectivity.</li><li>Repaired and terminated Ethernet cables and supported network printers, scanners and shared devices.</li><li>Maintained equipment/software inventories and technical documentation for IT procedures and configurations.</li><li>Assisted users, provided technical guidance and escalated complex infrastructure issues when required.</li></ul>
+        </div>
+        <div class="exp-card">
+          <span class="exp-glow" aria-hidden="true"></span>
+          <div class="exp-meta"><strong>IT Officer</strong><span>AFAD — Afghans for Afghanistan Development</span><small>Kabul, Afghanistan · Jul 2018 – Jul 2020</small></div>
+          <ul><li>Supported day-to-day IT and network operations and provided first-line technical troubleshooting.</li><li>Assisted with routers, switches, firewalls, wireless access points and basic network infrastructure.</li><li>Installed and maintained operating systems, applications, updates, printers and office IT equipment.</li><li>Managed user accounts, permissions and access rights through Active Directory.</li><li>Maintained equipment records, technical documentation and inventory information.</li><li>Assisted with procurement specifications and evaluation of computers, networking equipment and peripherals.</li></ul>
+        </div>
+      </div>
+      <div class="resume-lower row g-4" data-aos="fade-up">
+        <div class="col-lg-6"><div class="resume-panel"><div class="resume-section-title"><span>02</span><h2>EDUCATION</h2></div><h3>Bachelor's in Computer Science</h3><p>Kardan University — Kabul, Afghanistan — 2019</p></div></div>
+        <div class="col-lg-6"><div class="resume-panel"><div class="resume-section-title"><span>03</span><h2>CERTIFICATIONS</h2></div><ul class="simple-list"><li><strong>CompTIA Security+ — CERTIFIED — 2026</strong></li><li>Microsoft Certified Professional (MCP) — Smart IT Technology Services — 2026</li><li>CompTIA Server+ — Smart IT Technology Services — 2025</li><li>Front-End Web Development — Udemy — 2022</li><li>Cisco CCNA – Routing &amp; Switching — Top In Town Institute — 2018</li></ul></div></div>
+        <div class="col-12"><div class="resume-panel"><div class="resume-section-title"><span>04</span><h2>LANGUAGES</h2></div><div class="language-row"><span>Pashto <b>Native</b></span><span>Dari <b>Excellent</b></span><span>English <b>Excellent</b></span><span>Urdu <b>Very Good</b></span></div></div></div>
+      </div>
+    </div></section>
+  </main></section>
+
+  <!-- SERVICES -->
+  <section id="services" class="combined-page services-page"><main class="main">
+    <section class="services-clean section"><div class="container">
+      <div class="services-head" data-aos="fade-up"><span>HOW I HANDLE TECHNICAL PROBLEMS</span><h1>Structured troubleshooting. Clear communication. Practical solutions.</h1><p>I approach technical issues from impact to root cause, then document the fix so the same problem is easier to prevent and resolve.</p></div>
+      <div class="process-grid" data-aos="fade-up"><div class="process-card"><b>01</b><i class="bi bi-search"></i><h3>Understand</h3><p>Identify the affected service, users, devices, symptoms and business impact.</p></div><div class="process-card"><b>02</b><i class="bi bi-diagram-3"></i><h3>Isolate</h3><p>Trace connectivity, configuration, hardware and access issues systematically.</p></div><div class="process-card"><b>03</b><i class="bi bi-tools"></i><h3>Resolve</h3><p>Apply a controlled fix, test the service and minimize operational disruption.</p></div><div class="process-card"><b>04</b><i class="bi bi-journal-check"></i><h3>Document</h3><p>Record the cause, change, resolution and follow-up actions for future support.</p></div></div>
+      <div class="service-head" data-aos="fade-up"><span>TECHNICAL SERVICES</span><h2>What I can support</h2></div>
+      <div class="row g-4" data-aos="fade-up">
+        <div class="col-lg-4 col-md-6"><div class="service-modern-card"><i class="bi bi-router"></i><span>01</span><h3>Network Infrastructure</h3><p>LAN/WAN, switching, VLANs, IP addressing, connectivity, cabling and branch infrastructure.</p><a href="#resume">Experience <i class="bi bi-arrow-right"></i></a></div></div>
+        <div class="col-lg-4 col-md-6"><div class="service-modern-card"><i class="bi bi-shield-lock"></i><span>02</span><h3>Network Security</h3><p>Firewall policies, NAT, access controls, VPN connectivity and practical security operations.</p><a href="#resume">Experience <i class="bi bi-arrow-right"></i></a></div></div>
+        <div class="col-lg-4 col-md-6"><div class="service-modern-card"><i class="bi bi-server"></i><span>03</span><h3>Systems Support</h3><p>Windows environments, Active Directory, user access, endpoint configuration and support.</p><a href="#resume">Experience <i class="bi bi-arrow-right"></i></a></div></div>
+        <div class="col-lg-4 col-md-6"><div class="service-modern-card"><i class="bi bi-wifi"></i><span>04</span><h3>Wireless &amp; Connectivity</h3><p>Access points, wireless troubleshooting, physical connections and network-connected devices.</p><a href="#resume">Experience <i class="bi bi-arrow-right"></i></a></div></div>
+        <div class="col-lg-4 col-md-6"><div class="service-modern-card"><i class="bi bi-headset"></i><span>05</span><h3>IT Support</h3><p>Hardware, software, printers, email, user issues and day-to-day technical assistance.</p><a href="#resume">Experience <i class="bi bi-arrow-right"></i></a></div></div>
+        <div class="col-lg-4 col-md-6"><div class="service-modern-card"><i class="bi bi-file-earmark-text"></i><span>06</span><h3>Documentation &amp; Operations</h3><p>Configuration records, inventories, incident notes, backups and change support.</p><a href="#resume">Experience <i class="bi bi-arrow-right"></i></a></div></div>
+      </div>
+    </div></section>
+  </main></section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio" class="combined-page portfolio-page"><main class="main">
+    <section class="portfolio-clean section"><div class="container">
+      <div class="portfolio-head" data-aos="fade-up"><span>PORTFOLIO</span><h1>Services &amp; Technical Solutions</h1><p>Selected areas of practical work across networking, security, systems and IT operations.</p></div>
+      <div class="row g-4" data-aos="fade-up">
+        <div class="col-lg-6"><div class="portfolio-feature"><div class="feature-icon"><i class="bi bi-diagram-3"></i></div><div><span>NETWORKING</span><h2>Infrastructure &amp; Connectivity</h2><p>Supporting LAN/WAN environments, switching, VLANs, IP addressing, branch connectivity and structured physical infrastructure.</p><div class="mini-tags"><b>Cisco</b><b>LAN/WAN</b><b>VLAN</b><b>TCP/IP</b></div></div></div></div>
+        <div class="col-lg-6"><div class="portfolio-feature"><div class="feature-icon"><i class="bi bi-shield-lock"></i></div><div><span>SECURITY</span><h2>Firewall &amp; Secure Access</h2><p>Practical work with firewall policies, NAT, access controls, IPSec/SSL VPN and network security troubleshooting.</p><div class="mini-tags"><b>Sophos</b><b>NAT</b><b>VPN</b><b>ACL</b></div></div></div></div>
+        <div class="col-lg-6"><div class="portfolio-feature"><div class="feature-icon"><i class="bi bi-server"></i></div><div><span>SYSTEMS</span><h2>Windows &amp; User Services</h2><p>Supporting Windows environments, Active Directory, access management, endpoint configuration and routine system operations.</p><div class="mini-tags"><b>Windows</b><b>AD</b><b>GPO</b><b>DHCP</b></div></div></div></div>
+        <div class="col-lg-6"><div class="portfolio-feature"><div class="feature-icon"><i class="bi bi-tools"></i></div><div><span>OPERATIONS</span><h2>Support &amp; Infrastructure</h2><p>Technical support, equipment inventories, documentation, cabling, IP phones, wireless devices and operational troubleshooting.</p><div class="mini-tags"><b>IT Support</b><b>Cat6</b><b>VoIP</b><b>Wireless</b></div></div></div></div>
+      </div>
+      <div class="portfolio-note" data-aos="fade-up"><i class="bi bi-arrow-right-circle"></i><div><strong>Need a technical solution?</strong><p>See how I approach problems and support infrastructure on the Services page.</p></div><a href="#services">View Services</a></div>
+    </div></section>
+  </main></section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="combined-page contact-page"><main class="main">
+    <section class="contact-clean section"><div class="container">
+      <div class="contact-head" data-aos="fade-up"><span>CONTACT</span><h1>Let’s connect about your next technical challenge.</h1><p>For networking, infrastructure, security or IT support requirements, send a message and I’ll get back to you.</p></div>
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-5" data-aos="fade-right"><div class="contact-panel"><div class="contact-panel-top"><i class="bi bi-shield-check"></i><h2>Direct Contact</h2><p>Simple, professional and focused on the technical requirement.</p></div><a class="contact-line" href="mailto:naveedjabarkhail50@gmail.com"><i class="bi bi-envelope"></i><span><small>Email</small>naveedjabarkhail50@gmail.com</span></a><a class="contact-line" href="tel:+93731088074"><i class="bi bi-telephone"></i><span><small>Phone</small>+93 731 088 074</span></a><div class="contact-line"><i class="bi bi-geo-alt"></i><span><small>Location</small>Kabul, Afghanistan</span></div></div></div>
+        <div class="col-lg-7" data-aos="fade-left"><div class="contact-form-card"><div class="form-top"><span>MESSAGE</span><h2>Tell me what you need help with.</h2></div><form class="contact-form" id="whatsapp-contact-form"><div class="row g-3"><div class="col-md-6"><label for="name">Your Name</label><input id="name" name="name" required type="text"></div><div class="col-md-6"><label for="email">Your Email</label><input id="email" name="email" required type="email"></div><div class="col-12"><label for="subject">Subject</label><input id="subject" name="subject" required type="text"></div><div class="col-12"><label for="message">Message</label><textarea id="message" name="message" required rows="6"></textarea></div><div class="col-12"><button type="submit">Send via WhatsApp <i class="bi bi-whatsapp"></i></button><div aria-live="polite" class="contact-status" id="contact-status"></div></div></div></form></div></div>
+      </div>
+    </div></section>
+  </main></section>
+
+</div>
+
+<footer class="footer light-background" id="footer">
+  <div class="container">
+    <div class="copyright text-center"><p>© <span>Copyright</span> <strong class="px-1 sitename">Naveedullah Jabarkhail</strong> <span>All Rights Reserved</span></p></div>
+    <div class="social-links d-flex justify-content-center">
+      <a href="https://x.com/naveedullahjab1?s=11"><i class="bi bi-twitter-x"></i></a>
+      <a href="https://www.facebook.com/nj.khan.869132"><i class="bi bi-facebook"></i></a>
+      <a href="https://www.facebook.com/nj.khan.869132"><i class="bi bi-instagram"></i></a>
+      <a href="https://www.linkedin.com/login/"><i class="bi bi-linkedin"></i></a>
+    </div>
+    <div class="credits">Designed by <strong>Naveedullah Jabarkhail</strong></div>
+  </div>
+</footer>
+
+<a class="scroll-top d-flex align-items-center justify-content-center" href="#" id="scroll-top"><i class="bi bi-arrow-up-short"></i></a>
+<div id="preloader"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script src="animate.js" defer></script>
+
+</body>
+</html>
